@@ -1,3 +1,5 @@
+#ifndef PERCEPTRON_H
+#define PERCEPTRON_H // Ceci évite que le compilateur rencontre plusieurs fois la définition de struct Perceptron
 
 #include "dataset.h"
 
@@ -29,3 +31,5 @@ void apprentissage(int epoque, perceptron *perce, dataset *data);
 
 /* Met à jour poids et biais pour un exemple étiqueté. */
 void mise_a_jour_des_poids_et_du_biais(perceptron *perce, double *x, int *label);
+
+#endif
