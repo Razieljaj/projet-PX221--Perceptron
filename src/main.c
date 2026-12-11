@@ -1,63 +1,69 @@
-
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "../include/dataset.h"
 #include "../include/perceptron.h"
 
-int main(void)
+int main(int argc, char *argv[])
 {
-    // Charger le dataset depuis le fichier CSV
-    dataset *my_dataset = charger_dataset("data/champignons200.csv");
-
-    if (my_dataset == NULL)
+    if (argc < 2)
     {
-        fprintf(stderr, "Erreur de chargement du dataset\n");
+        printf("Erreur : fichier de donnees manquant.\n");
+        printf("Usage : %s fichier [epochs] [lr] [train_ratio] [normalisation]\n", argv[0]);
         return 1;
     }
 
-    // Afficher les dimensions du dataset
-    printf("n = %d, dim = %d\n", my_dataset->n, my_dataset->dim);
+   
+    char *fichier = argv[1];
+    int epoque = 1000;
+    double lr = 0.1;
+    double train_ratio = 1.0;
+    int normalisation = 0; 
+
+    // On récupère les arguments optionnels
+    if (argc >= 3)
+        epoque = atoi(argv[2]);
+
+    if (argc >= 4)
+        lr = atof(argv[3]);
+
+    if (argc >= 5)
+        train_ratio = atof(argv[4]);
+
+    if (argc >= 6)
+        normalisation = atoi(argv[5]);
+
+    
 
 
+    dataset *data = charger_dataset(fichier);
 
-    // Afficher les caracteristiques et les labels
-    for (int i = 0; i < my_dataset->n; i++)
+    printf("n = %d\n", data->n);
+    printf("dim = %d\n", data->dim);
+
+    perceptron *perce = creer_perceptron(data->dim, lr);
+
+
+    printf("Accuracy avant : %.2f%%\n", accuracy(perce, data) * 100);
+
+    
+    apprentissage(epoque, perce, data);
+
+
+    printf("Accuracy apres : %.2f%%\n", accuracy(perce, data) * 100);
+
+
+    for (int i = 0; i < perce->dim_entree; i++)
     {
-
-        for (int j = 0; j < my_dataset->dim; j++)
-        {
-            printf("%g ", my_dataset->x[i][j]);
-        }
-
-        printf("label = %d\n", my_dataset->labels[i]);
+        printf("Poids %d : %f\n", i, perce->poids[i]);
     }
 
-    perceptron *my_perceptron = creer_perceptron(my_dataset->dim, 0.1);
 
-    if (my_perceptron == NULL)
-    {
-        fprintf(stderr, "Erreur de creation du perceptron\n");
-        liberer_dataset(my_dataset);
-        return 1;
-    }
+    printf("Biais : %f\n", perce->biais);
 
-    double y = perceptron_predict(my_perceptron, my_dataset->x[0]);
-
-    printf("Prediction = %f\n", y);
-
-
-    // Test de la fonction shuffle_dataset
-    dataset *train_data = NULL;
-    dataset *test_data = NULL;// On créé deux pointeurs vers les structures dont on aura besoin
-    separer_dataset(my_dataset, 0.8, &train_data, &test_data);
-    printf("Train : %d\nTest : %d\n",train_data->n, test_data->n);
-    liberer_dataset(train_data);
-    liberer_dataset(test_data);
-
-
-    // Liberer toute la memoire apres la derniere utilisation
-    liberer_perceptron(my_perceptron);
-    liberer_dataset(my_dataset);
+  
+    liberer_perceptron(perce);
+    liberer_dataset(data);
 
     return 0;
 }
