@@ -206,13 +206,16 @@ void separer_dataset(dataset *data, double proportion, dataset **train_data, dat
         return;
     }
 
+    // On initialise 2 entiers aux proportions des datasets que l'on veut créer.
     int n_train = floor(data->n * proportion);
     int n_test = data->n - n_train;
-
+    
+    // On créé 2 nouveaux datasets
     *train_data = creer_dataset(n_train, data->dim);
     *test_data = creer_dataset(n_test, data->dim);
 
 
+    // Initialisation des 2 nouveux datasets avec les valeurs de l'ancien
     for (int i = 0; i < n_train; i++){
         for (int j = 0; j < data->dim; j++){
             (*train_data)->x[i][j] = data->x[i][j]; //parcours de tout le dataset
