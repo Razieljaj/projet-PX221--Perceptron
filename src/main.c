@@ -51,7 +51,6 @@ int main(int argc, char *argv[])
     // ==========================================
 
     srand(time(NULL));
-    shuffle_dataset(data);
 
     dataset *train_data = NULL;
     dataset *test_data = NULL;
