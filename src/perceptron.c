@@ -100,3 +100,80 @@ void mise_a_jour_des_poids_et_du_biais(perceptron *perce, double *x, int *label)
 
     *b = *b + lr * erreur;
 }
+
+// etape 9:
+
+matrice_confusion calculer_confusion(perceptron *perce, dataset *data, int classe_positive)
+{
+    matrice_confusion m;
+    m.TP = 0;
+    m.FP = 0;
+    m.TN = 0;
+    m.FN = 0;
+
+    for (int i = 0; i < data->n; i++)
+    {
+        double y = perceptron_predict(perce, data->x[i]);
+
+        int prediction;
+
+        if (y >= 0.5)
+            prediction = 1;
+        else
+            prediction = 0;
+
+        if (prediction == classe_positive)
+        {
+            if (data->labels[i] == classe_positive)
+                m.TP++;
+            else
+                m.FP++;
+        }
+        else
+        {
+            if (data->labels[i] == classe_positive)
+                m.FN++;
+            else
+                m.TN++;
+        }
+    }
+
+    return m;
+}
+
+double calculer_accuracy(matrice_confusion m)
+{
+    int tot = m.TP + m.FP + m.TN + m.FN;
+
+    if (tot == 0)
+        return 0.0;
+
+    return (double)(m.TP + m.TN) / tot;
+}
+
+double precision(matrice_confusion m)
+{
+    if (m.TP + m.FP == 0)
+        return 0.0;
+
+    return (double)m.TP / (m.TP + m.FP);
+}
+
+double rappel(matrice_confusion m)
+{
+    if (m.TP + m.FN == 0)
+        return 0.0;
+
+    return (double)m.TP / (m.TP + m.FN);
+}
+
+double f1_score(matrice_confusion m)
+{
+    double p = precision(m);
+    double r = rappel(m);
+
+    if (p + r == 0)
+        return 0.0;
+
+    return 2 * p * r / (p + r);
+}

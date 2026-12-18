@@ -231,3 +231,73 @@ void separer_dataset(dataset *data, double proportion, dataset **train_data, dat
     }
 
 }
+
+// etape 8: 
+
+normalisation *calculer_normalisation(dataset *data)
+{
+    if (data == NULL || data->n <= 0 || data->dim <= 0)
+    {
+        return NULL;
+    }
+
+    normalisation *norm = calloc(1, sizeof *norm);
+
+    if (norm == NULL)
+    {
+        return NULL;
+    }
+    norm->dim = data->dim;
+    norm->min = calloc(data->dim, sizeof(double));
+    norm->max = calloc(data->dim, sizeof(double));
+
+    if (norm->min == NULL || norm->max == NULL)
+    {
+        liberer_normalisation(norm);
+        return NULL;
+    }
+
+    for (int j = 0; j < data->dim; j++)
+    {
+        norm->min[j] = data->x[0][j];
+        norm->max[j] = data->x[0][j];
+
+        for (int i = 1; i < data->n; i++)
+        {
+            if (data->x[i][j] < norm->min[j])
+            {
+                norm->min[j] = data->x[i][j];
+            }
+            if (data->x[i][j] > norm->max[j])
+            {
+                norm->max[j] = data->x[i][j];
+            }
+        }
+    }
+    return norm;
+}
+
+void appliquer_normalisation(dataset *data, normalisation *norm)
+{
+    for (int i = 0; i < data->n; i++)
+    {
+        for (int j = 0; j < data->dim; j++)
+        {
+            if (norm->max[j] == norm->min[j])
+            {
+                data->x[i][j] = 0.0;
+            }
+            else
+            {
+                data->x[i][j] = (data->x[i][j] - norm->min[j]) / (norm->max[j] - norm->min[j]);
+            }
+        }
+    }
+}
+
+void liberer_normalisation(normalisation *norm)
+{
+    free(norm->min);
+    free(norm->max);
+    free(norm);
+}

@@ -32,4 +32,24 @@ void apprentissage(int epoque, perceptron *perce, dataset *data);
 /* Met à jour poids et biais pour un exemple étiqueté. */
 void mise_a_jour_des_poids_et_du_biais(perceptron *perce, double *x, int *label);
 
+// etape 9:
+
+typedef struct Matrice_confusion
+{
+    int TP;
+    int FP;
+    int TN;
+    int FN;
+} matrice_confusion;
+
+matrice_confusion calculer_confusion(perceptron *perce, dataset *data, int classe_positive);
+
+double calculer_accuracy(matrice_confusion m);
+
+double precision(matrice_confusion m);
+
+double rappel(matrice_confusion m);
+
+double f1_score(matrice_confusion m);
+
 #endif

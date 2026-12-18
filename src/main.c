@@ -61,6 +61,21 @@ int main(int argc, char *argv[])
 
     printf("Biais : %f\n", perce->biais);
 
+    // etape 9:
+
+        matrice_confusion m = calculer_confusion(perce, data, 1);
+
+        printf("\nMatrice de confusion :\n");
+        printf("TP : %d\n", m.TP);
+        printf("FP : %d\n", m.FP);
+        printf("TN : %d\n", m.TN);
+        printf("FN : %d\n", m.FN);
+
+        printf("Accuracy : %.2f%%\n", calculer_accuracy(m) * 100);
+        printf("Precision : %.2f%%\n", precision(m) * 100);
+        printf("Rappel : %.2f%%\n", rappel(m) * 100);
+        printf("F1-score : %.2f%%\n", f1_score(m) * 100);
+
   
     liberer_perceptron(perce);
     liberer_dataset(data);

@@ -9,6 +9,20 @@ typedef struct Dataset
     int *labels;
 } dataset;
 
+// etape 8
+typedef struct Normalisation
+{
+    double *min;
+    double *max;
+    int dim;
+} normalisation;
+
+normalisation *calculer_normalisation(dataset *data);
+
+void appliquer_normalisation(dataset *data, normalisation *norm);
+
+void liberer_normalisation(normalisation *norm);
+
 /* Crée un dataset initialisé à zéro. L'appelant libère le résultat. */
 dataset *creer_dataset(int n, int dim);
 
