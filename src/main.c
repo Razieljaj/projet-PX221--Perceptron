@@ -124,7 +124,11 @@ int main(int argc, char *argv[])
     // MODIFIE : Apprentissage sur train_data
     // ==========================================
 
-    perceptron *perce = creer_perceptron(train_data->dim, lr);
+    perceptron *perce1 = creer_perceptron(train_data->dim, lr);
+    perceptron *perce2 = creer_perceptron(train_data->dim, lr);
+    perceptron *perce3 = creer_perceptron(train_data->dim, lr);
+
+    perceptron perce = {perce1,perce2,perce3};
 
     if (perce == NULL)
     {
