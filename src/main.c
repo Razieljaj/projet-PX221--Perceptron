@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
 
     dataset *data = charger_dataset(fichier);
 
-    // NOUVEAU : verification du chargement
+    // verification du chargement
     if (data == NULL)
     {
         printf("Erreur de chargement du dataset.\n");
@@ -46,9 +46,9 @@ int main(int argc, char *argv[])
     printf("dim = %d\n", data->dim);
 
 
-    // ==========================================
-    // NOUVEAU : ETAPE 7 - Separation du dataset
-    // ==========================================
+
+    //ETAPE 7 - Separation du dataset
+
 
     srand(time(NULL));
     shuffle_dataset(data);
@@ -89,9 +89,8 @@ int main(int argc, char *argv[])
     }
 
 
-    // ==========================================
-    // NOUVEAU : ETAPE 8 - Normalisation
-    // ==========================================
+    //ETAPE 8 - Normalisation
+
 
     if (normalisation == 1)
     {
@@ -120,14 +119,13 @@ int main(int argc, char *argv[])
     }
 
 
-    // ==========================================
-    // MODIFIE : Apprentissage sur train_data
-    // ==========================================
+
+    // Apprentissage sur train_data
+
 
     perceptron *perce1 = creer_perceptron(train_data->dim, lr);
     perceptron *perce2 = creer_perceptron(train_data->dim, lr);
     perceptron *perce3 = creer_perceptron(train_data->dim, lr);
-
     perceptron perce = {perce1,perce2,perce3};
 
     if (perce == NULL)
@@ -142,7 +140,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // NOUVEAU : affichage du biais initial
+    //affichage du biais initial
     printf("Biais avant : %f\n", perce->biais);
 
     printf("Accuracy avant : %.2f%%\n",
@@ -154,7 +152,7 @@ int main(int argc, char *argv[])
            accuracy(perce, train_data) * 100);
 
 
-    // NOUVEAU : Accuracy sur le dataset de test
+    // Accuracy sur le dataset de test
     if (test_data != NULL)
     {
         printf("Accuracy test : %.2f%%\n",
@@ -172,9 +170,8 @@ int main(int argc, char *argv[])
     printf("Biais apres : %f\n", perce->biais);
 
 
-    // ==========================================
-    // MODIFIE : ETAPE 9 - Matrice de confusion
-    // ==========================================
+    //ETAPE 9 - Matrice de confusion
+
 
     if (test_data != NULL)
     {
@@ -193,9 +190,9 @@ int main(int argc, char *argv[])
     }
 
 
-    // ==========================================
-    // MODIFIE : Liberation de la memoire
-    // ==========================================
+
+    // Liberation de la memoire
+
 
     liberer_perceptron(perce);
 
