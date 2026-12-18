@@ -64,7 +64,7 @@ void liberer_dataset(dataset *data)
 
 dataset *charger_dataset(const char *fichier)
 {
-    // 1. Ouvrir le fichier
+    // Ouvrir le fichier
     FILE *f = fopen(fichier, "r");
     if (f == NULL)
         return NULL;
@@ -72,7 +72,7 @@ dataset *charger_dataset(const char *fichier)
     char ligne[256];
     int n = 0, dim = 0;
 
-    // 2. Trouver dim avec la premiere ligne
+    //  Trouver dim avec la premiere ligne
     if (fgets(ligne, sizeof ligne, f) == NULL)
     {
         fclose(f);
@@ -88,7 +88,7 @@ dataset *charger_dataset(const char *fichier)
     // Revenir au debut pour compter toutes les lignes
     rewind(f);
 
-    // 3. Trouver n
+    // Trouver n
     while (fgets(ligne, sizeof ligne, f) != NULL)
     {
         if (ligne[0] == '\n' || ligne[0] == '\r')
@@ -103,7 +103,7 @@ dataset *charger_dataset(const char *fichier)
         return NULL;
     }
 
-    // 4. Revenir au debut et creer le dataset
+    // Revenir au debut et creer le dataset
     rewind(f);
 
     dataset *data = creer_dataset(n, dim);
@@ -114,7 +114,7 @@ dataset *charger_dataset(const char *fichier)
         return NULL;
     }
 
-    // 5. Remplir les tableaux
+    // Remplir les tableaux
     int i = 0, erreur = 0;
 
     while (fgets(ligne, sizeof ligne, f) != NULL)
@@ -163,7 +163,7 @@ dataset *charger_dataset(const char *fichier)
         i++;
     }
 
-    // 6. Fermer le fichier et gerer les erreurs
+    // Fermer le fichier et gerer les erreurs
     if (ferror(f) || i != n)
         erreur = 1;
 

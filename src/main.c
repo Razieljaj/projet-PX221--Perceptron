@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
 
     dataset *data = charger_dataset(fichier);
 
-    // NOUVEAU : verification du chargement
+    // on verifie que le chargement se fait bien
     if (data == NULL)
     {
         printf("Erreur de chargement du dataset.\n");
@@ -46,9 +46,9 @@ int main(int argc, char *argv[])
     printf("dim = %d\n", data->dim);
 
 
-    // ==========================================
-    // NOUVEAU : ETAPE 7 - Separation du dataset
-    // ==========================================
+    
+    // étape 7 : Separation du dataset
+    
 
     srand(time(NULL));
 
@@ -88,9 +88,9 @@ int main(int argc, char *argv[])
     }
 
 
-    // ==========================================
-    // NOUVEAU : ETAPE 8 - Normalisation
-    // ==========================================
+
+    //étape  8 : Normalisation
+
 
     if (normalisation == 1)
     {
@@ -119,9 +119,7 @@ int main(int argc, char *argv[])
     }
 
 
-    // ==========================================
-    // MODIFIE : Apprentissage sur train_data
-    // ==========================================
+    // on entraîne d'abord le perceptron sur train_data
 
     perceptron *perce = creer_perceptron(train_data->dim, lr);
 
@@ -137,9 +135,9 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // NOUVEAU : affichage du biais initial
+    // affichage du biais initial pour comparer avec le biais après apprentissage
     printf("Biais avant : %f\n", perce->biais);
-
+    // On fait de même avec accuracy.
     printf("Accuracy avant : %.2f%%\n",
            accuracy(perce, train_data) * 100);
 
@@ -149,7 +147,7 @@ int main(int argc, char *argv[])
            accuracy(perce, train_data) * 100);
 
 
-    // NOUVEAU : Accuracy sur le dataset de test
+    // Accuracy sur le dataset de test
     if (test_data != NULL)
     {
         printf("Accuracy test : %.2f%%\n",
@@ -157,7 +155,7 @@ int main(int argc, char *argv[])
     }
 
 
-    // Affichage des poids et du biais
+    // Affichage des poids et du biais après apprentissage
 
     for (int i = 0; i < perce->dim_entree; i++)
     {
@@ -167,9 +165,7 @@ int main(int argc, char *argv[])
     printf("Biais apres : %f\n", perce->biais);
 
 
-    // ==========================================
-    // MODIFIE : ETAPE 9 - Matrice de confusion
-    // ==========================================
+    //  étape 9:  Matrice de confusion
 
     if (test_data != NULL)
     {
@@ -188,9 +184,9 @@ int main(int argc, char *argv[])
     }
 
 
-    // ==========================================
-    // MODIFIE : Liberation de la memoire
-    // ==========================================
+
+    // Liberation de la memoire (une seule fois)
+
 
     liberer_perceptron(perce);
 

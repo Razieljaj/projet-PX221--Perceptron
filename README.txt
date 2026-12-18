@@ -13,7 +13,7 @@ epochs
 
 lr
     0.1
-	Learning rate (taux d'apprentissage).
+	Learning rate (taux d'apprentissage)
 
 train_ratio
 	0.8
@@ -21,4 +21,4 @@ train_ratio
 
 normalisation
 	1
-	Active ou désactive la normalisation des données (si elle est implémentée).
+	Active ou désactive la normalisation des données.
